@@ -1,0 +1,18 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head><meta charset="utf-8"><title>تمرین ۳</title><style>body{font-family:Vazirmatn,sans-serif;margin:16px} input{font:inherit;padding:4px}</style></head>
+<body>
+  <input id="q" placeholder="جست‌وجو"><ul id="list"></ul>
+  <script>
+    let all = [];
+    const show = (t) => {
+      const ul = document.getElementById("list"); ul.innerHTML = "";
+      for (const p of all.filter((x) => x.name.includes(t))) {
+        const li = document.createElement("li"); li.textContent = p.name + " — " + p.price.toLocaleString("fa-IR"); ul.appendChild(li);
+      }
+    };
+    fetch("api.php").then((r) => r.json()).then((d) => { all = d; show(""); });
+    document.getElementById("q").addEventListener("input", (e) => show(e.target.value.trim()));
+  </script>
+</body>
+</html>
