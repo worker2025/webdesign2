@@ -1,0 +1,35 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+  <meta charset="utf-8"><title>منو</title>
+  <style>body{font-family:Vazirmatn,sans-serif;margin:16px} table{border-collapse:collapse} th,td{border:1px solid #888;padding:4px 12px} .err{color:#b3261e}</style>
+</head>
+<body>
+  <table>
+    <thead><tr><th>نام</th><th>قیمت (تومان)</th><th>موجودی</th></tr></thead>
+    <tbody></tbody>
+  </table>
+  <p id="msg" class="err"></p>
+  <script>
+    const fa = new Intl.NumberFormat("fa-IR");
+    fetch("api.php")
+      .then((res) => {
+        if (!res.ok) throw new Error("خطای سرور: " + res.status);
+        return res.json();
+      })
+      .then((items) => {
+        const tbody = document.querySelector("tbody");
+        for (const p of items) {
+          const tr = document.createElement("tr");
+          for (const v of [p.name, fa.format(p.price), fa.format(p.stock)]) {
+            const td = document.createElement("td");
+            td.textContent = v;          // textContent: فرار خودکار از HTML
+            tr.appendChild(td);
+          }
+          tbody.appendChild(tr);
+        }
+      })
+      .catch((err) => { document.getElementById("msg").textContent = err.message; });
+  </script>
+</body>
+</html>

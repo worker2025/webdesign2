@@ -1,0 +1,24 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+  <meta charset="utf-8"><title>افزودن محصول</title>
+  <style>body{font-family:Vazirmatn,sans-serif;margin:16px} input,button{font:inherit;padding:4px}</style>
+</head>
+<body>
+  <input id="name" placeholder="نام"> <input id="price" type="number" placeholder="قیمت">
+  <button>افزودن</button>
+  <p id="msg"></p>
+  <script>
+    document.querySelector("button").addEventListener("click", async () => {
+      const body = { name: document.getElementById("name").value, price: Number(document.getElementById("price").value) };
+      const res = await fetch("api.php", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify(body),
+      });
+      const data = await res.json();
+      document.getElementById("msg").textContent = res.ok ? "ثبت شد (شناسه " + data.id + ")" : "خطا: " + data.error;
+    });
+  </script>
+</body>
+</html>
