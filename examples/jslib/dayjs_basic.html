@@ -1,0 +1,16 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head><meta charset="utf-8"><title>dayjs</title><script src="libs/dayjs.min.js"></script></head>
+<body>
+<script>
+  const d = dayjs("2026-11-04");
+  console.log(d.add(7, "day").format("YYYY-MM-DD"));          // هفتهٔ بعد
+  console.log(d.subtract(1, "month").format("YYYY-MM-DD"));   // ماه قبل
+  console.log(dayjs("2026-12-04").diff(d, "day"));            // اختلاف روز
+  // تقویم شمسی را خود مرورگر با Intl می‌دهد، نه Day.js
+  const fa = new Intl.DateTimeFormat("fa-IR-u-ca-persian", { weekday: "long", day: "numeric", month: "long", year: "numeric", timeZone: "UTC" });
+  console.log(fa.format(new Date("2026-11-04T12:00:00Z")));
+  console.log(d.endOf("month").format("YYYY-MM-DD"));
+</script>
+</body>
+</html>

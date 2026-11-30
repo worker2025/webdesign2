@@ -1,0 +1,22 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+  <meta charset="utf-8"><title>SweetAlert2</title>
+  <script src="libs/sweetalert2.all.min.js"></script>
+  <style>body{font-family:Vazirmatn,sans-serif;margin:16px} button{font:inherit;padding:4px 14px}</style>
+</head>
+<body>
+  <button id="del">حذف یادداشت</button>
+  <p id="out"></p>
+  <script>
+    document.getElementById("del").addEventListener("click", async () => {
+      const r = await Swal.fire({
+        title: "مطمئنید؟", text: "این کار برگشت‌پذیر نیست.", icon: "warning",
+        showCancelButton: true, confirmButtonText: "بله، حذف شود", cancelButtonText: "انصراف",
+        showClass: { popup: "" }, hideClass: { popup: "" },
+      });
+      document.getElementById("out").textContent = r.isConfirmed ? "حذف شد" : "لغو شد";
+    });
+  </script>
+</body>
+</html>

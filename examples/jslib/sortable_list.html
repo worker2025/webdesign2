@@ -1,0 +1,18 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+  <meta charset="utf-8"><title>Sortable</title>
+  <script src="libs/Sortable.min.js"></script>
+  <style>body{font-family:Vazirmatn,sans-serif;margin:16px} li{padding:8px 14px;margin:4px 0;background:#e8eff7;border:1px solid #14507a;border-radius:8px;cursor:grab;list-style:none} ul{padding:0;max-width:260px}</style>
+</head>
+<body>
+  <ul id="tasks">
+    <li data-id="1">خرید نان</li>
+    <li data-id="2">مطالعهٔ وب</li>
+    <li data-id="3">ورزش</li>
+  </ul>
+  <script>
+    new Sortable(document.getElementById("tasks"), { animation: 0 });
+  </script>
+</body>
+</html>

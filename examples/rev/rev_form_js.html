@@ -1,0 +1,21 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+  <meta charset="utf-8"><title>مرور</title>
+  <style>body{font-family:Vazirmatn,sans-serif;margin:16px} input,button{font:inherit;padding:4px 10px}</style>
+</head>
+<body>
+  <form id="f"><label for="n">نام شما</label> <input id="n" required minlength="2"> <button>ذخیره</button></form>
+  <p id="hello"></p>
+  <script>
+    const hello = document.getElementById("hello");
+    const saved = localStorage.getItem("name");
+    if (saved) hello.textContent = "سلام دوباره، " + saved;
+    document.getElementById("f").addEventListener("submit", (e) => {
+      e.preventDefault();
+      localStorage.setItem("name", document.getElementById("n").value.trim());
+      hello.textContent = "ذخیره شد.";
+    });
+  </script>
+</body>
+</html>
